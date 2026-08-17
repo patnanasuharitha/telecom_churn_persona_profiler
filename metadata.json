@@ -1,0 +1,76 @@
+{
+  "feature_cols": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "accuracy": 0.7857,
+  "personas": {
+    "0": "Loyal Customers",
+    "1": "Budget / New Customers",
+    "2": "High-Risk Customers",
+    "3": "Premium Loyal Customers"
+  },
+  "cluster_profile": [
+    {
+      "Cluster": 0,
+      "avg_tenure": 30.5,
+      "avg_monthly_charges": 41.3,
+      "avg_total_charges": 1400.5,
+      "churn_rate_pct": 25.7,
+      "size": 662
+    },
+    {
+      "Cluster": 1,
+      "avg_tenure": 30.4,
+      "avg_monthly_charges": 21.8,
+      "avg_total_charges": 675.6,
+      "churn_rate_pct": 7.4,
+      "size": 1547
+    },
+    {
+      "Cluster": 2,
+      "avg_tenure": 16.0,
+      "avg_monthly_charges": 73.6,
+      "avg_total_charges": 1192.9,
+      "churn_rate_pct": 46.0,
+      "size": 2744
+    },
+    {
+      "Cluster": 3,
+      "avg_tenure": 55.9,
+      "avg_monthly_charges": 92.3,
+      "avg_total_charges": 5172.6,
+      "churn_rate_pct": 15.5,
+      "size": 2090
+    }
+  ],
+  "top_drivers": {
+    "Contract": 0.4955,
+    "OnlineSecurity": 0.1309,
+    "tenure": 0.0907,
+    "InternetService": 0.0859,
+    "MonthlyCharges": 0.0831,
+    "TotalCharges": 0.0699,
+    "PaymentMethod": 0.0164,
+    "PaperlessBilling": 0.0115,
+    "StreamingMovies": 0.006,
+    "gender": 0.003
+  }
+}
