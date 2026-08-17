@@ -11,9 +11,47 @@ import json
 import matplotlib.pyplot as plt
 import os
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = os.path.join(BASE, "models")
-DATA = os.path.join(BASE, "data", "Telco-Customer-Churn.csv")
+def _find_repo_root():
+    """Walk up from this file until we hit a folder that contains a .git
+    dir or just use this file's own folder as a fallback search root."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    node = here
+    for _ in range(4):
+        if os.path.isdir(os.path.join(node, ".git")):
+            return node
+        parent = os.path.dirname(node)
+        if parent == node:
+            break
+        node = parent
+    return here
+
+def _find_file(filename, search_root):
+    """Recursively search for a file by name anywhere under search_root.
+    Works whether the repo is flat (everything in root) or organized
+    into app/, data/, models/ subfolders."""
+    for dirpath, _dirnames, filenames in os.walk(search_root):
+        if filename in filenames:
+            return os.path.join(dirpath, filename)
+    return None
+
+_ROOT = _find_repo_root()
+
+def _require(filename):
+    path = _find_file(filename, _ROOT)
+    if path is None:
+        st.error(f"Could not find '{filename}' anywhere in the repo. "
+                  f"Make sure it was uploaded to GitHub alongside app.py.")
+        st.stop()
+    return path
+
+MODEL_FILES = {
+    "decision_tree": _require("decision_tree.pkl"),
+    "kmeans": _require("kmeans.pkl"),
+    "scaler": _require("scaler.pkl"),
+    "label_encoders": _require("label_encoders.pkl"),
+    "metadata": _require("metadata.json"),
+}
+DATA = _require("Telco-Customer-Churn.csv")
 
 st.set_page_config(page_title="Telecom Churn Predictor", layout="wide")
 
@@ -22,11 +60,11 @@ st.set_page_config(page_title="Telecom Churn Predictor", layout="wide")
 # ---------------------------------------------------------------
 @st.cache_resource
 def load_artifacts():
-    clf = joblib.load(os.path.join(MODELS, "decision_tree.pkl"))
-    kmeans = joblib.load(os.path.join(MODELS, "kmeans.pkl"))
-    scaler = joblib.load(os.path.join(MODELS, "scaler.pkl"))
-    encoders = joblib.load(os.path.join(MODELS, "label_encoders.pkl"))
-    with open(os.path.join(MODELS, "metadata.json")) as f:
+    clf = joblib.load(MODEL_FILES["decision_tree"])
+    kmeans = joblib.load(MODEL_FILES["kmeans"])
+    scaler = joblib.load(MODEL_FILES["scaler"])
+    encoders = joblib.load(MODEL_FILES["label_encoders"])
+    with open(MODEL_FILES["metadata"]) as f:
         meta = json.load(f)
     return clf, kmeans, scaler, encoders, meta
 
